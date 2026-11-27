@@ -529,7 +529,7 @@
                         }
                     });
                 } else {
-                    const savedLocal = localStorage.getItem("wedding_planner_mobile_v3");
+                    const savedLocal = localStorage.getItem("wedding_planner_mobile_v4");
                     if (savedLocal) {
                         weddingData = JSON.parse(savedLocal);
                         renderAll();
@@ -537,7 +537,7 @@
                 }
             } catch (err) {
                 console.warn("Cloud sync fallback to local storage:", err);
-                const savedLocal = localStorage.getItem("wedding_planner_mobile_v3");
+                const savedLocal = localStorage.getItem("wedding_planner_mobile_v4");
                 if (savedLocal) {
                     weddingData = JSON.parse(savedLocal);
                     renderAll();
@@ -1093,6 +1093,3 @@
     </script>
 </body>
 </html>
-```[cite: 15]
-
-* **Verification:** Open `index.html` in your browser (or hard-refresh with `Ctrl + Shift + R` / `Cmd + Shift + R` if hosted on GitHub Pages) to verify that the top bar is completely gone and `Michael Calvin`, `&`, and `Raja Shahirah` appear stacked on three spaced lines[cite: 15]. If old data still appears from a previous session, run `localStorage.removeItem("wedding_planner_mobile_v3")` in the browser console and refresh[cite: 15].
