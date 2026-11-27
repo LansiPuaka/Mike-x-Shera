@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wedding Seat Planner & Event Companion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#2E0910',
+                            900: '#420D17',
+                            800: '#581320',
+                            700: '#6F1B2B',
+                            600: '#8A2538',
+                        },
+                        blush: {
+                            50: '#FDF5F6',
+                            100: '#F9E4E7',
+                            200: '#F2C7CE',
+                            300: '#E5A3AF',
+                            400: '#D47F8F',
+                        },
+                        ivory: {
+                            50: '#FDFCFA',
+                            100: '#FAF6F0',
+                            200: '#F2EAE0',
+                            300: '#E6D9C8',
+                        },
+                        champagne: {
+                            400: '#E6C27A',
+                            500: '#D4AF63',
+                            600: '#B58E43',
+                            700: '#8A6A2E',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #2E0910;
+            color: #FDF5F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .az-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .az-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+        }
+        .az-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5A3AF;
+            border-radius: 9999px;
+        }
+        @keyframes pulseRose {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 163, 175, 0.55); }
+            50% { box-shadow: 0 0 0 10px rgba(229, 163, 175, 0); }
+        }
+        .table-highlighted {
+            animation: pulseRose 2s infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:py-4 selection:bg-blush-300 selection:text-burgundy-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-[390px] pointer-events-none"></div>
+
+    <!-- Mobile-First App Shell -->
+    <div class="w-full max-w-[440px] min-h-screen sm:min-h-[840px] bg-burgundy-800 sm:rounded-[2.25rem] sm:border sm:border-blush-300/20 sm:shadow-2xl flex flex-col overflow-hidden relative">
+
+        <!-- Header Area -->
+        <header class="pt-9 pb-3 px-5 relative overflow-hidden">
+            <!-- Top-Left Minimalist Champagne Corner Filigree & Monogram -->
+            <div class="pointer-events-none select-none absolute top-4 left-4 w-20 h-20 opacity-45" aria-hidden="true">
+                <svg viewBox="0 0 80 80" class="w-full h-full">
+                    <path d="M 4 56 L 4 14 Q 4 4 14 4 L 56 4" fill="none" stroke="#E6C27A" stroke-width="1.2" />
+                    <path d="M 10 42 L 10 16 Q 10 10 16 10 L 42 10" fill="none" stroke="#E5A3AF" stroke-width="0.8" stroke-dasharray="2 2" />
+                    <circle cx="4" cy="4" r="2.2" fill="#E6C27A" />
+                    <path d="M 18 18 L 21 15 L 24 18 L 21 21 Z" fill="none" stroke="#E6C27A" stroke-width="0.9" />
+                    <text x="27" y="34" font-family="'Playfair Display', serif" font-style="italic" font-size="13" fill="#F2C7CE" opacity="0.7">M</text>
+                </svg>
+            </div>
+
+            <!-- Top-Right Minimalist Champagne Corner Filigree & Monogram -->
+            <div class="pointer-events-none select-none absolute top-4 right-4 w-20 h-20 opacity-45" aria-hidden="true">
+                <svg viewBox="0 0 80 80" class="w-full h-full">
+                    <path d="M 76 56 L 76 14 Q 76 4 66 4 L 24 4" fill="none" stroke="#E6C27A" stroke-width="1.2" />
+                    <path d="M 70 42 L 70 16 Q 70 10 64 10 L 38 10" fill="none" stroke="#E5A3AF" stroke-width="0.8" stroke-dasharray="2 2" />
+                    <circle cx="76" cy="4" r="2.2" fill="#E6C27A" />
+                    <path d="M 62 18 L 59 15 L 56 18 L 59 21 Z" fill="none" stroke="#E6C27A" stroke-width="0.9" />
+                    <text x="53" y="34" text-anchor="end" font-family="'Playfair Display', serif" font-style="italic" font-size="13" fill="#F2C7CE" opacity="0.7">S</text>
+                </svg>
+            </div>
+
+            <!-- Couple Names (3 Lines with Spacing) & Date/Venue -->
+            <div class="text-center mb-6 relative z-10">
+                <span class="block text-[10px] uppercase tracking-[0.28em] text-champagne-400/80 font-semibold mb-2">
+                    Wedding Reception
+                </span>
+                <h1 id="header-couple-names" class="text-3xl sm:text-4xl font-serif italic font-bold text-white tracking-wide leading-snug space-y-1.5">
+                    <span class="block">Michael Calvin</span>
+                    <span class="block text-2xl sm:text-3xl text-blush-200">&amp;</span>
+                    <span class="block">Raja Shahirah</span>
+                </h1>
+                <p class="text-xs sm:text-[13px] italic font-serif text-blush-200 mt-3">
+                    <span id="header-wedding-date">December 05, 2026</span> &bull; <span id="header-venue-name">Ballroom 2 -3</span>
+                </p>
+            </div>
+
+            <!-- Pill-Segmented Navigation Bar -->
+            <nav class="bg-blush-300 rounded-full p-1 flex items-center justify-between shadow-inner relative z-10">
+                <button onclick="switchTab('seat')" data-tab="seat" class="nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all bg-blush-50 text-burgundy-900 shadow-sm">
+                    Seat
+                </button>
+                <button onclick="switchTab('floor')" data-tab="floor" class="nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all text-burgundy-900/80 hover:text-burgundy-950">
+                    Floor Plan
+                </button>
+                <button onclick="switchTab('tentative')" data-tab="tentative" class="nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all text-burgundy-900/80 hover:text-burgundy-950">
+                    Tentative
+                </button>
+                <button onclick="switchTab('menu')" data-tab="menu" class="nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all text-burgundy-900/80 hover:text-burgundy-950">
+                    Menu
+                </button>
+            </nav>
+        </header>
+        <!-- Main Scrollable Phone Viewport -->
+        <main class="flex-1 px-5 pt-2 pb-8 overflow-y-auto">
+
+            <!-- ========================================================= -->
+            <!-- SECTION 1: SEAT FINDER & A–Z GUEST DIRECTORY              -->
+            <!-- ========================================================= -->
+            <section id="section-seat" class="tab-section space-y-4">
+                <!-- Minimalist Underline Search Input -->
+                <div class="relative pt-1">
+                    <div class="flex items-center gap-2.5 border-b border-blush-300/35 focus-within:border-blush-200 pb-2.5 transition">
+                        <i data-lucide="search" class="w-4 h-4 text-blush-300/75 shrink-0"></i>
+                        <input
+                            type="text"
+                            id="seat-search-input"
+                            oninput="handleSeatSearch(this.value)"
+                            placeholder="Search your name..."
+                            autocomplete="off"
+                            class="w-full bg-transparent font-serif italic text-lg text-white placeholder:text-blush-200/50 focus:outline-none"
+                        />
+                        <button id="clear-search-btn" onclick="clearSeatSearch()" class="hidden text-blush-300 hover:text-white p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personalized Digital Seating Pass (Shown when a guest is selected) -->
+                <div id="guest-seat-pass" class="hidden bg-blush-50 text-burgundy-950 rounded-2xl p-4 shadow-xl border border-blush-300/60 space-y-3">
+                    <!-- Rendered dynamically via selectGuest() -->
+                </div>
+
+                <!-- Guest Directory Header + A–Z Filter Bar -->
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-blush-200/75 font-semibold">
+                        <span>Guest Directory</span>
+                        <span id="guest-directory-count" class="normal-case font-medium text-blush-200">0 guests</span>
+                    </div>
+
+                    <!-- Scrollable All & A–Z Pill Strip -->
+                    <div id="az-filter-bar" class="flex items-center gap-1.5 overflow-x-auto az-scrollbar pb-2">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Guest Directory Rows -->
+                <div id="guest-directory-list" class="divide-y divide-blush-300/15">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 2: INTERACTIVE FLOOR PLAN (MINIMALIST BALLROOM)   -->
+            <!-- ========================================================= -->
+            <section id="section-floor" class="tab-section hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-serif italic font-bold text-white">Reception Floor Plan</h2>
+                        <p class="text-xs text-blush-200/75">Tap any table to see who is seated there.</p>
+                    </div>
+                    <span class="text-[11px] px-2.5 py-1 rounded-full bg-burgundy-900/80 border border-blush-300/20 text-blush-200 font-medium">
+                        20 Tables
+                    </span>
+                </div>
+
+                <!-- Minimalist Architectural Ballroom Blueprint -->
+                <div class="bg-burgundy-950/60 border border-blush-300/20 rounded-2xl p-3 shadow-lg space-y-2.5">
+                    <div class="flex items-center justify-between text-[10px] text-blush-200/75 px-1">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-burgundy-800 border border-blush-300/50"></span> Table
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-blush-100 border border-champagne-400"></span> Selected / Yours
+                            </span>
+                        </div>
+                        <span class="italic font-serif text-blush-300/80">Tap to inspect</span>
+                    </div>
+
+                    <!-- Responsive Minimalist SVG Ballroom Map -->
+                    <div id="floor-plan-svg-wrapper" class="w-full rounded-xl overflow-hidden border border-blush-300/15 bg-burgundy-950">
+                        <!-- Rendered dynamically via renderFloorPlan() -->
+                    </div>
+
+                    <!-- Quick Horizontal Table Selector Strip -->
+                    <div id="floor-quick-pills" class="flex items-center gap-1.5 overflow-x-auto az-scrollbar pt-1 pb-1.5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Selected Table & Seated Companions Card -->
+                <div id="table-detail-drawer" class="bg-blush-50 text-burgundy-950 rounded-2xl p-4 shadow-xl border border-blush-300/60">
+                    <div id="table-detail-content"></div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 3: TENTATIVE (SCHEDULE)                           -->
+            <!-- ========================================================= -->
+            <section id="section-tentative" class="tab-section hidden space-y-4">
+                <div>
+                    <h2 class="text-2xl font-serif italic font-bold text-white">Order of Events</h2>
+                    <p class="text-xs text-blush-200/80">Evening schedule and special moments.</p>
+                </div>
+
+                <div id="tentative-timeline-list" class="relative pl-5 border-l-2 border-blush-300/50 space-y-4 py-1">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 4: DIGITAL MENU                                   -->
+            <!-- ========================================================= -->
+            <section id="section-menu" class="tab-section hidden space-y-4">
+                <div>
+                    <h2 class="text-2xl font-serif italic font-bold text-white">Reception Menu</h2>
+                    <p class="text-xs text-blush-200/80">100% Halal-certified celebratory banquet.</p>
+                </div>
+
+                <div id="menu-courses-container" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main Application Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Default Wedding Dataset (Matched to Custom Ballroom Floor Plan: VIP + Tables 1–19)
+        const DEFAULT_WEDDING_DATA = {
+            event: {
+                coupleNames: "Michael Calvin & Raja Shahirah",
+                weddingDate: "December 05, 2026",
+                venueName: "Ballroom 2 -3",
+                welcomeMsg: "Welcome to our wedding celebration! Search your name to find your seat."
+            },
+            tables: [
+                { id: "tvip", number: 0, label: "VIP", name: "VIP Family Table", zone: "Stage Front Right", capacity: 10 },
+                { id: "t1", number: 1, label: "1", name: "Table 1", zone: "Stage Front Center", capacity: 10 },
+                { id: "t2", number: 2, label: "2", name: "Table 2", zone: "Stage Left", capacity: 10 },
+                { id: "t3", number: 3, label: "3", name: "Table 3", zone: "Near P.A System", capacity: 10 },
+                { id: "t4", number: 4, label: "4", name: "Table 4", zone: "North Row", capacity: 10 },
+                { id: "t5", number: 5, label: "5", name: "Table 5", zone: "Upper Runway", capacity: 10 },
+                { id: "t6", number: 6, label: "6", name: "Table 6", zone: "Near Ballroom 3", capacity: 10 },
+                { id: "t7", number: 7, label: "7", name: "Table 7", zone: "Lower Runway", capacity: 10 },
+                { id: "t8", number: 8, label: "8", name: "Table 8", zone: "South Center", capacity: 10 },
+                { id: "t9", number: 9, label: "9", name: "Table 9", zone: "Central Runway", capacity: 10 },
+                { id: "t10", number: 10, label: "10", name: "Table 10", zone: "Mid North Row", capacity: 10 },
+                { id: "t11", number: 11, label: "11", name: "Table 11", zone: "Upper Center", capacity: 10 },
+                { id: "t12", number: 12, label: "12", name: "Table 12", zone: "Near Ballroom 2", capacity: 10 },
+                { id: "t13", number: 13, label: "13", name: "Table 13", zone: "Inner Corner", capacity: 10 },
+                { id: "t14", number: 14, label: "14", name: "Table 14", zone: "West Center", capacity: 10 },
+                { id: "t15", number: 15, label: "15", name: "Table 15", zone: "Near Back Door", capacity: 10 },
+                { id: "t16", number: 16, label: "16", name: "Table 16", zone: "West Wing Top", capacity: 10 },
+                { id: "t17", number: 17, label: "17", name: "Table 17", zone: "West Wing Upper", capacity: 10 },
+                { id: "t18", number: 18, label: "18", name: "Table 18", zone: "West Wing Lower", capacity: 10 },
+                { id: "t19", number: 19, label: "19", name: "Table 19", zone: "West Wing Bottom", capacity: 10 }
+            ],
+            guests: [
+                // Table 3
+                { id: "g1", name: "Wan Chu", pax: 6, tableId: "t3", group: "Guest", seatNote: "Seats 1–6", dietary: "Halal" },
+                { id: "g2", name: "Sharifuddin", pax: 2, tableId: "t3", group: "Guest", seatNote: "Seats 7–8", dietary: "Halal" },
+
+                // Table 4
+                { id: "g3", name: "Jim Jalin", pax: 3, tableId: "t4", group: "Guest", seatNote: "Seats 1–3", dietary: "Halal" },
+                { id: "g4", name: "Olivia @ Atey", pax: 3, tableId: "t4", group: "Guest", seatNote: "Seats 4–6", dietary: "Halal" },
+                { id: "g5", name: "Amanda Jim", pax: 4, tableId: "t4", group: "Guest", seatNote: "Seats 7–10", dietary: "Halal" },
+
+                // Table 5
+                { id: "g6", name: "Arianna", pax: 1, tableId: "t5", group: "Guest", seatNote: "Seat 1", dietary: "Halal" },
+                { id: "g7", name: "Kamal", pax: 2, tableId: "t5", group: "Guest", seatNote: "Seats 2–3", dietary: "Halal" },
+                { id: "g8", name: "Dzulfazli", pax: 4, tableId: "t5", group: "Guest", seatNote: "Seats 4–7", dietary: "Halal" },
+
+                // Table 6
+                { id: "g9", name: "Suzy Bale", pax: 10, tableId: "t6", group: "Guest", seatNote: "Seats 1–10", dietary: "Halal" },
+
+                // Table 7
+                { id: "g10", name: "Anita Anak Lai", pax: 4, tableId: "t7", group: "Guest", seatNote: "Seats 1–4", dietary: "Halal" },
+                { id: "g11", name: "Barbara Robert Lai", pax: 3, tableId: "t7", group: "Guest", seatNote: "Seats 5–7", dietary: "Halal" },
+                { id: "g12", name: "Mr & Mrs Dr Kennedy", pax: 2, tableId: "t7", group: "Guest", seatNote: "Seats 8–9", dietary: "Halal" },
+                { id: "g13", name: "Joseph Bonaventure Dilen", pax: 1, tableId: "t7", group: "Guest", seatNote: "Seat 10", dietary: "Halal" },
+
+                // Table 8
+                { id: "g14", name: "Jill Beon", pax: 4, tableId: "t8", group: "Guest", seatNote: "Seats 1–4", dietary: "Halal" },
+                { id: "g15", name: "Mr Beon & Family", pax: 4, tableId: "t8", group: "Guest", seatNote: "Seats 5–8", dietary: "Halal" },
+                { id: "g16", name: "Noelb & Angel", pax: 2, tableId: "t8", group: "Guest", seatNote: "Seats 9–10", dietary: "Halal" },
+
+                // Table 9
+                { id: "g17", name: "Mr. Tikos", pax: 4, tableId: "t9", group: "Guest", seatNote: "Seats 1–4", dietary: "Halal" },
+                { id: "g18", name: "Mr. Masam Sindo", pax: 4, tableId: "t9", group: "Guest", seatNote: "Seats 5–8", dietary: "Halal" },
+                { id: "g19", name: "Nelly Juang", pax: 3, tableId: "t9", group: "Guest", seatNote: "Seats 9–11", dietary: "Halal" },
+
+                // Table 10
+                { id: "g20", name: "Edward Anak Juang", pax: 7, tableId: "t10", group: "Guest", seatNote: "Seats 1–7", dietary: "Halal" },
+                { id: "g21", name: "Rohani Juang", pax: 3, tableId: "t10", group: "Guest", seatNote: "Seats 8–10", dietary: "Halal" },
+
+                // Table 11
+                { id: "g22", name: "Annikie John", pax: 5, tableId: "t11", group: "Guest", seatNote: "Seats 1–5", dietary: "Halal" },
+                { id: "g23", name: "Suzzy", pax: 4, tableId: "t11", group: "Guest", seatNote: "Seats 6–9", dietary: "Halal" },
+
+                // Table 12
+                { id: "g24", name: "Bulex Gumeb", pax: 4, tableId: "t12", group: "Guest", seatNote: "Seats 1–4", dietary: "Halal" },
+                { id: "g25", name: "Leonard Mack Kelvey Gumeb", pax: 6, tableId: "t12", group: "Guest", seatNote: "Seats 5–10", dietary: "Halal" },
+
+                // Table 13
+                { id: "g26", name: "Uncle Jon", pax: 1, tableId: "t13", group: "Guest", seatNote: "Seat 1", dietary: "Halal" },
+                { id: "g27", name: "Aunty Teteng & Nok Ni", pax: 2, tableId: "t13", group: "Guest", seatNote: "Seats 2–3", dietary: "Halal" },
+                { id: "g28", name: "Dalox", pax: 2, tableId: "t13", group: "Guest", seatNote: "Seats 4–5", dietary: "Halal" },
+                { id: "g29", name: "Daring", pax: 1, tableId: "t13", group: "Guest", seatNote: "Seat 6", dietary: "Halal" },
+                { id: "g30", name: "Tandi Anak Ginep", pax: 1, tableId: "t13", group: "Guest", seatNote: "Seat 7", dietary: "Halal" },
+                { id: "g31", name: "Garlin & Family", pax: 3, tableId: "t13", group: "Guest", seatNote: "Seats 8–10", dietary: "Halal" },
+
+                // Table 14
+                { id: "g32", name: "Sasut", pax: 3, tableId: "t14", group: "Guest", seatNote: "Seats 1–3", dietary: "Halal" },
+                { id: "g33", name: "Miranda", pax: 2, tableId: "t14", group: "Guest", seatNote: "Seats 4–5", dietary: "Halal" },
+                { id: "g34", name: "Dadut", pax: 5, tableId: "t14", group: "Guest", seatNote: "Seats 6–10", dietary: "Halal" },
+
+                // Table 15
+                { id: "g35", name: "Molly", pax: 8, tableId: "t15", group: "Guest", seatNote: "Seats 1–8", dietary: "Halal" },
+
+                // Table 16
+                { id: "g36", name: "Dancer", pax: 8, tableId: "t16", group: "Guest", seatNote: "Seats 1–8", dietary: "Halal" },
+
+                // Table 17
+                { id: "g37", name: "Stewerd Abba", pax: 5, tableId: "t17", group: "Guest", seatNote: "Seats 1–5", dietary: "Halal" },
+                { id: "g38", name: "Angelyn Adoi", pax: 5, tableId: "t17", group: "Guest", seatNote: "Seats 6–10", dietary: "Halal" },
+
+                // Table 18
+                { id: "g39", name: "Debbie Choo", pax: 8, tableId: "t18", group: "Guest", seatNote: "Seats 1–8", dietary: "Halal" },
+                { id: "g40", name: "Edmund Choo", pax: 2, tableId: "t18", group: "Guest", seatNote: "Seats 9–10", dietary: "Halal" },
+
+                // Table 19
+                { id: "g41", name: "Salwen Ernest", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 1", dietary: "Halal" },
+                { id: "g42", name: "Jeremy Jalong", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 2", dietary: "Halal" },
+                { id: "g43", name: "Fazil Adha", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 3", dietary: "Halal" },
+                { id: "g44", name: "Nur Qurratu ' Ain", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 4", dietary: "Halal" },
+                { id: "g45", name: "Otniel Cliff", pax: 1, tableId: "t19", group: "Mark's Friend", seatNote: "Seat 5", dietary: "Halal" },
+                { id: "g46", name: "Ting Chung Hwa", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 6", dietary: "Halal" },
+                { id: "g47", name: "Wan Mohammad Haris", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 7", dietary: "Halal" },
+                { id: "g48", name: "Mohd Nazmi Safudin", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 8", dietary: "Halal" },
+                { id: "g49", name: "Mohammad Faiq", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 9", dietary: "Halal" },
+                { id: "g50", name: "Awang Amerul", pax: 1, tableId: "t19", group: "Mark's Friends", seatNote: "Seat 10", dietary: "Halal" }
+            ],
+            tentative: [
+                { id: "s1", time: "5:30 PM - 7:00 PM", title: "Guest Arrival", desc: "" },
+                { id: "s2", time: "7:00 PM - 7:05 PM", title: "Entrance of The Family", desc: "Groom's family/siblings Bride's family/siblings" },
+                { id: "s3", time: "7:05 PM - 7:10 PM", title: "Grand Bridal Entrance", desc: "Michael & Raja Shahirah enter via Ballroom 2 along the bridal runway to the Stage." },
+                { id: "s4", time: "7:10 PM - 7:15 PM", title: "Dancer Performance", desc: "Performance from MSU College dancer team" },
+                { id: "s5", time: "7:20 PM - 7:30 PM", title: "Slideshow", desc: "Bride and Groom Biography and Love Story" },
+                { id: "s6", time: "7:30 PM - 7:40 PM", title: "Speeches", desc: "Heartfelt toasts from Groom's family." },
+                { id: "s7", time: "7:40 PM - 7:45 PM", title: "Blessing Prayer", desc: "" },
+                { id: "s8", time: "7:45 PM - 7:50 PM", title: "Dinner Service", desc: "Celebratory feast served to all tables." },
+                { id: "s9", time: "8:10 PM - 8:30 PM", title: "Cake Cutting & Toasting session", desc: "Ceremonial cake cutting and family toasting on the main stage." },
+                { id: "s10", time: "8:30 PM - 9:00 PM", title: "Photo Session", desc: "Table-by-table stage photography : |Groom's family/siblings > Bride's family/siblings > Other guests and friends|" },
+                { id: "s11", time: "9:20 PM - 10:30 PM", title: "Open Session", desc: "Karaoke session / Open dance floor" },
+                { id: "s12", time: "11:00 PM", title: "Event End", desc: "" }
+            ],
+            menu: [
+                {
+                    id: "m1",
+                    course: "Appetizers",
+                    name: "Keropok Sayur",
+                    desc: "Crispy fried vegetable crackers",
+                    tags: []
+                },
+                {
+                    id: "m2",
+                    course: "Main Courses",
+                    name: "Ayam Panggang Madu",
+                    desc: "Honey-glazed roasted chicken with a sweet and savory caramelized finish.",
+                    tags: []
+                },
+                {
+                    id: "m3",
+                    course: "Main Courses",
+                    name: "Sweet & Sour Fish Fillet",
+                    desc: "Battered, fried fish fillets coated in a tangy, sweet tomato-based sauce.",
+                    tags: []
+                },
+                {
+                    id: "m4",
+                    course: "Main Courses",
+                    name: "Daging Masak Pesamah",
+                    desc: "A traditional Malay spiced beef dish slow-cooked in a rich coconut milk gravy with toasted coconut (kerisik) and warm spices.",
+                    tags: []
+                },
+                {
+                    id: "m5",
+                    course: "Main Courses",
+                    name: "Mixed Vegetables Oyster Sauce",
+                    desc: "Stir-fried assorted vegetables tossed in a savory oyster sauce glaze.",
+                    tags: []
+                },
+                {
+                    id: "m6",
+                    course: "Main Courses",
+                    name: "Deep Fried Soft Bean Curd with Thai Sauce",
+                    desc: "Crispy-outside, silky-inside tofu topped with a sweet, spicy, and tangy Thai chili sauce.",
+                    tags: []
+                },
+                {
+                    id: "m7",
+                    course: "Desserts",
+                    name: "Pengat Pisang dengan Sago Pearl",
+                    desc: "A traditional sweet Malay dessert made of bananas stewed in creamy coconut milk, palm sugar (gula melaka), and pandan leaves, served with chewy sago pearls.",
+                    tags: []
+                },
+                {
+                    id: "m8",
+                    course: "Beverages",
+                    name: "Orange Cordial",
+                    desc: "A classic, sweet citrus-flavored refreshment commonly served at Malaysian gatherings.",
+                    tags: []
+                },
+                {
+                    id: "m9",
+                    course: "Beverages",
+                    name: "Detox Drink",
+                    desc: "A lighter, refreshing infused beverage",
+                    tags: []
+                }
+            ]
+        };
+
+        // Application State
+        let weddingData = JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+        let selectedGuestId = null;
+        let selectedTableId = "tvip";
+        let searchQuery = "";
+        let selectedAlphaFilter = "ALL";
+
+        // Cloud Sync Variables
+        let db = null;
+        let auth = null;
+        let weddingDocRef = null;
+        let currentUser = null;
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config !== "undefined" && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+
+                    const appId = typeof __app_id !== "undefined" ? __app_id : "default-wedding-app";
+                    weddingDocRef = doc(db, "artifacts", appId, "public", "data", "wedding_planner", "main_mobile_v3");
+                    const snap = await getDoc(weddingDocRef);
+                    if (!snap.exists()) {
+                        await setDoc(weddingDocRef, weddingData);
+                    }
+
+                    onSnapshot(weddingDocRef, (docSnap) => {
+                        if (docSnap.exists()) {
+                            const remoteData = docSnap.data();
+                            weddingData = {
+                                ...DEFAULT_WEDDING_DATA,
+                                ...remoteData,
+                                event: { ...DEFAULT_WEDDING_DATA.event, ...(remoteData.event || {}) }
+                            };
+                            renderAll();
+                        }
+                    });
+                } else {
+                    const savedLocal = localStorage.getItem("wedding_planner_mobile_v3");
+                    if (savedLocal) {
+                        weddingData = JSON.parse(savedLocal);
+                        renderAll();
+                    }
+                }
+            } catch (err) {
+                console.warn("Cloud sync fallback to local storage:", err);
+                const savedLocal = localStorage.getItem("wedding_planner_mobile_v3");
+                if (savedLocal) {
+                    weddingData = JSON.parse(savedLocal);
+                    renderAll();
+                }
+            }
+        }
+
+        // =========================================================
+        // 1. NAVIGATION & HEADER HELPERS
+        // =========================================================
+        function getTableBadgeText(table) {
+            if (!table) return "?";
+            if (table.number === 0 || String(table.label).toUpperCase() === "VIP") return "VIP";
+            return String(table.label || table.number);
+        }
+
+        function getTableShortLabel(table) {
+            if (!table) return "Unassigned";
+            const badge = getTableBadgeText(table);
+            return badge === "VIP" ? "VIP Table" : `Table ${badge}`;
+        }
+
+        function getGuestPax(guest) {
+            const p = parseInt(guest?.pax, 10);
+            return Number.isFinite(p) && p > 0 ? p : 1;
+        }
+
+        function getTableOccupiedSeats(tableId) {
+            return weddingData.guests
+                .filter(g => g.tableId === tableId)
+                .reduce((sum, g) => sum + getGuestPax(g), 0);
+        }
+
+        window.switchTab = function(tabName) {
+            document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+            const target = document.getElementById(`section-${tabName}`);
+            if (target) target.classList.remove("hidden");
+
+            document.querySelectorAll(".nav-tab").forEach(btn => {
+                const isTarget = btn.getAttribute("data-tab") === tabName;
+                btn.className = isTarget
+                    ? "nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all bg-blush-50 text-burgundy-900 shadow-sm"
+                    : "nav-tab flex-1 py-2 px-1.5 rounded-full text-xs font-semibold text-center transition-all text-burgundy-900/80 hover:text-burgundy-950";
+            });
+
+            if (tabName === "floor") renderFloorPlan();
+            lucide.createIcons();
+        };
+
+        function renderHeader() {
+            const namesEl = document.getElementById("header-couple-names");
+            const dateEl = document.getElementById("header-wedding-date");
+            const venueEl = document.getElementById("header-venue-name");
+
+            if (namesEl) {
+                const rawNames = weddingData.event.coupleNames || "Michael Calvin & Raja Shahirah";
+                if (rawNames.includes("&")) {
+                    const parts = rawNames.split("&");
+                    const partner1 = parts[0].trim();
+                    const partner2 = parts.slice(1).join("&").trim();
+                    namesEl.innerHTML = `
+                        <span class="block">${escapeHtml(partner1)}</span>
+                        <span class="block text-2xl sm:text-3xl text-blush-200">&amp;</span>
+                        <span class="block">${escapeHtml(partner2)}</span>
+                    `;
+                } else {
+                    namesEl.textContent = rawNames;
+                }
+            }
+            if (dateEl) dateEl.textContent = weddingData.event.weddingDate;
+            if (venueEl) venueEl.textContent = weddingData.event.venueName;
+        }
+
+        // =========================================================
+        // 2. SEAT FINDER & A–Z GUEST DIRECTORY
+        // =========================================================
+        window.handleSeatSearch = function(val) {
+            searchQuery = val.trim();
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (clearBtn) {
+                clearBtn.classList.toggle("hidden", searchQuery.length === 0);
+            }
+            renderGuestDirectory();
+        };
+
+        window.clearSeatSearch = function() {
+            searchQuery = "";
+            const input = document.getElementById("seat-search-input");
+            if (input) input.value = "";
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (clearBtn) clearBtn.classList.add("hidden");
+            renderGuestDirectory();
+        };
+
+        window.setAlphaFilter = function(letter) {
+            selectedAlphaFilter = letter;
+            renderGuestDirectory();
+        };
+
+        function renderGuestDirectory() {
+            const azBar = document.getElementById("az-filter-bar");
+            const listEl = document.getElementById("guest-directory-list");
+            const countEl = document.getElementById("guest-directory-count");
+            if (!azBar || !listEl) return;
+
+            const sortedGuests = [...weddingData.guests].sort((a, b) => a.name.localeCompare(b.name));
+            const availableLetters = [...new Set(
+                sortedGuests
+                    .map(g => (g.name.trim()[0] || "").toUpperCase())
+                    .filter(ch => /[A-Z]/.test(ch))
+            )].sort();
+
+            if (selectedAlphaFilter !== "ALL" && !availableLetters.includes(selectedAlphaFilter)) {
+                selectedAlphaFilter = "ALL";
+            }
+
+            const letters = ["ALL", ...availableLetters];
+            azBar.innerHTML = letters.map(l => {
+                const isActive = selectedAlphaFilter === l;
+                const label = l === "ALL" ? "All" : l;
+                const cls = isActive
+                    ? "px-3 py-1 rounded-full text-[11px] font-bold bg-blush-100 text-burgundy-950 shrink-0 shadow-sm"
+                    : "w-6 h-6 rounded-full text-[11px] font-semibold bg-burgundy-700/70 text-blush-200 hover:bg-burgundy-600 flex items-center justify-center shrink-0";
+                return `<button onclick="setAlphaFilter('${l}')" class="${cls}">${label}</button>`;
+            }).join("");
+
+            const filtered = sortedGuests.filter(g => {
+                const matchesSearch = !searchQuery || g.name.toLowerCase().includes(searchQuery.toLowerCase());
+                const firstLetter = (g.name.trim()[0] || "").toUpperCase();
+                const matchesAlpha = selectedAlphaFilter === "ALL" || firstLetter === selectedAlphaFilter;
+                return matchesSearch && matchesAlpha;
+            });
+
+            if (countEl) {
+                const totalPax = filtered.reduce((sum, g) => sum + getGuestPax(g), 0);
+                countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "party" : "parties"} (${totalPax} pax)`;
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="py-8 text-center text-xs text-blush-200/75">No matching guest found. Try another name or tap "All".</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(g => {
+                const table = weddingData.tables.find(t => t.id === g.tableId);
+                const tableLabel = getTableShortLabel(table);
+                const isSelected = g.id === selectedGuestId;
+                const pax = getGuestPax(g);
+                return `
+                    <button onclick="selectGuest('${g.id}')" class="w-full py-3.5 px-2 flex items-center justify-between text-left transition rounded-xl ${isSelected ? "bg-burgundy-700/70" : "hover:bg-burgundy-700/40"}">
+                        <div class="flex items-center gap-2 min-w-0 pr-2">
+                            <span class="font-serif italic font-semibold text-lg text-white truncate">${escapeHtml(g.name)}</span>
+                            ${pax > 1 ? `<span class="px-2 py-0.5 rounded-full bg-blush-300/20 text-blush-200 text-[10px] font-bold shrink-0">${pax} pax</span>` : ""}
+                        </div>
+                        <span class="font-serif italic text-base text-blush-200 shrink-0">${escapeHtml(tableLabel)}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        window.selectGuest = function(guestId) {
+            selectedGuestId = guestId;
+            const guest = weddingData.guests.find(g => g.id === guestId);
+            const passEl = document.getElementById("guest-seat-pass");
+            if (!guest || !passEl) return;
+
+            const table = weddingData.tables.find(t => t.id === guest.tableId);
+            if (table) selectedTableId = table.id;
+
+            const companions = weddingData.guests.filter(g => g.tableId === guest.tableId && g.id !== guest.id);
+            const companionPaxTotal = companions.reduce((sum, c) => sum + getGuestPax(c), 0);
+            const tableShort = getTableShortLabel(table);
+            const guestPax = getGuestPax(guest);
+
+            passEl.classList.remove("hidden");
+            passEl.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-burgundy-600">Digital Seating Pass</span>
+                            <span class="px-2 py-0.5 rounded-full bg-burgundy-800 text-white text-[10px] font-bold">${guestPax} Pax</span>
+                        </div>
+                        <h3 class="text-2xl font-serif italic font-bold text-burgundy-950 mt-0.5">${escapeHtml(guest.name)}</h3>
+                        <p class="text-xs text-burgundy-700 mt-0.5">${escapeHtml(guest.group || "Honored Guest")} &bull; Reserved for ${guestPax} ${guestPax === 1 ? "person" : "people"}</p>
+                    </div>
+                    <button onclick="dismissGuestPass()" class="p-1.5 rounded-full text-burgundy-600 hover:bg-blush-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl p-3 border border-blush-200 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-burgundy-600 block">Assigned Table</span>
+                        <span class="text-xl font-serif italic font-bold text-burgundy-900">${escapeHtml(tableShort)}</span>
+                        <span class="text-[11px] text-burgundy-700 block">${table ? escapeHtml(table.zone) : ""} ${guest.seatNote ? `(${escapeHtml(guest.seatNote)})` : ""}</span>
+                    </div>
+                    <button onclick="viewGuestOnFloorPlan('${guest.tableId}')" class="px-3.5 py-2.5 rounded-xl bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span>Floor Plan</span>
+                    </button>
+                </div>
+
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-burgundy-700 mb-1.5">
+                        Seated With You (${companionPaxTotal} other ${companionPaxTotal === 1 ? "guest" : "guests"})
+                    </p>
+                    ${
+                        companions.length === 0
+                            ? `<p class="text-xs text-burgundy-600 italic">Only your party (${guestPax} pax) is assigned to this table so far.</p>`
+                            : `<div class="flex flex-wrap gap-1.5">
+                                ${companions.map(c => {
+                                    const cPax = getGuestPax(c);
+                                    return `
+                                        <span class="px-2.5 py-1 rounded-full bg-blush-200/75 text-burgundy-900 text-[11px] font-medium">
+                                            ${escapeHtml(c.name)}${cPax > 1 ? ` (${cPax} pax)` : ""}
+                                        </span>
+                                    `;
+                                }).join("")}
+                            </div>`
+                    }
+                </div>
+            `;
+
+            renderGuestDirectory();
+            lucide.createIcons();
+        };
+
+        window.dismissGuestPass = function() {
+            selectedGuestId = null;
+            const passEl = document.getElementById("guest-seat-pass");
+            if (passEl) passEl.classList.add("hidden");
+            renderGuestDirectory();
+        };
+
+        window.viewGuestOnFloorPlan = function(tableId) {
+            if (tableId) selectedTableId = tableId;
+            switchTab("floor");
+        };
+
+        // =========================================================
+        // 3. INTERACTIVE FLOOR PLAN (MINIMALIST BALLROOM LAYOUT)
+        // =========================================================
+        const BALLROOM_COORDS = {
+            "tvip": { x: 835, y: 412, r: 52 },
+            "t1":   { x: 685, y: 356, r: 27 },
+            "t2":   { x: 682, y: 246, r: 27 },
+            "t3":   { x: 682, y: 162, r: 27 },
+            "t4":   { x: 552, y: 162, r: 27 },
+            "t5":   { x: 555, y: 246, r: 27 },
+            "t6":   { x: 615, y: 448, r: 27 },
+            "t7":   { x: 555, y: 356, r: 27 },
+            "t8":   { x: 478, y: 448, r: 27 },
+            "t9":   { x: 414, y: 356, r: 27 },
+            "t10":  { x: 408, y: 246, r: 27 },
+            "t11":  { x: 408, y: 162, r: 27 },
+            "t12":  { x: 342, y: 448, r: 27 },
+            "t13":  { x: 268, y: 356, r: 27 },
+            "t14":  { x: 265, y: 246, r: 27 },
+            "t15":  { x: 265, y: 162, r: 27 },
+            "t16":  { x: 115, y: 166, r: 27 },
+            "t17":  { x: 115, y: 252, r: 27 },
+            "t18":  { x: 115, y: 348, r: 27 },
+            "t19":  { x: 115, y: 438, r: 27 }
+        };
+
+        function getTableSvgPosition(table, fallbackIdx) {
+            if (BALLROOM_COORDS[table.id]) return BALLROOM_COORDS[table.id];
+            const byNumKey = table.number === 0 ? "tvip" : `t${table.number}`;
+            if (BALLROOM_COORDS[byNumKey]) return BALLROOM_COORDS[byNumKey];
+            const col = fallbackIdx % 5;
+            const row = Math.floor(fallbackIdx / 5);
+            return { x: 180 + col * 110, y: 195 + row * 95, r: 26 };
+        }
+
+        function renderFloorPlan() {
+            const wrapper = document.getElementById("floor-plan-svg-wrapper");
+            const pillsContainer = document.getElementById("floor-quick-pills");
+            const sortedTables = [...weddingData.tables].sort((a, b) => a.number - b.number);
+
+            if (!sortedTables.some(t => t.id === selectedTableId) && sortedTables.length > 0) {
+                selectedTableId = sortedTables[0].id;
+            }
+
+            if (pillsContainer) {
+                pillsContainer.innerHTML = sortedTables.map(t => {
+                    const isSel = t.id === selectedTableId;
+                    const badge = getTableBadgeText(t);
+                    const cls = isSel
+                        ? "px-3 py-1 rounded-full text-[11px] font-bold bg-blush-100 text-burgundy-950 shrink-0 shadow-sm"
+                        : "px-2.5 py-1 rounded-full text-[11px] font-medium bg-burgundy-900/90 text-blush-200/80 border border-blush-300/15 hover:text-white shrink-0";
+                    return `<button onclick="selectFloorTable('${t.id}')" class="${cls}">${escapeHtml(badge)}</button>`;
+                }).join("");
+            }
+
+            const tableCirclesSvg = sortedTables.map((table, idx) => {
+                const pos = getTableSvgPosition(table, idx);
+                const isSelected = table.id === selectedTableId;
+                const tableGuests = weddingData.guests.filter(g => g.tableId === table.id);
+                const occupiedSeats = getTableOccupiedSeats(table.id);
+                const hasSelectedGuest = selectedGuestId && tableGuests.some(g => g.id === selectedGuestId);
+                const badgeText = getTableBadgeText(table);
+
+                const isHighlighted = isSelected || hasSelectedGuest;
+                const fillColor = isSelected ? "#FDF5F6" : (hasSelectedGuest ? "#F2C7CE" : "#420D17");
+                const textColor = isHighlighted ? "#2E0910" : "#FDF5F6";
+                const strokeColor = isSelected ? "#E6C27A" : (hasSelectedGuest ? "#FDF5F6" : "rgba(229, 163, 175, 0.45)");
+                const strokeWidth = isSelected ? 3 : 1.75;
+                const fontSize = badgeText === "VIP" ? 21 : 18;
+
+                return `
+                    <g onclick="selectFloorTable('${table.id}')" style="cursor:pointer;">
+                        ${isSelected ? `<circle cx="${pos.x}" cy="${pos.y}" r="${pos.r + 7}" fill="none" stroke="#E6C27A" stroke-width="1.5" stroke-dasharray="4 3" />` : ""}
+                        <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+                        <text x="${pos.x}" y="${pos.y - (occupiedSeats > 0 ? 4 : 0)}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${fontSize}" fill="${textColor}">
+                            ${escapeHtml(badgeText)}
+                        </text>
+                        ${occupiedSeats > 0 ? `
+                            <text x="${pos.x}" y="${pos.y + (badgeText === "VIP" ? 17 : 13)}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10" fill="${isHighlighted ? "#6F1B2B" : "#E5A3AF"}">
+                                ${occupiedSeats}/${table.capacity}
+                            </text>
+                        ` : ""}
+                    </g>
+                `;
+            }).join("");
+
+            wrapper.innerHTML = `
+                <svg viewBox="0 0 1000 620" class="w-full h-auto block select-none" role="img" aria-label="Minimalist Reception Ballroom Floor Plan">
+                    <rect x="0" y="0" width="1000" height="620" fill="#25060C" />
+
+                    <!-- Top: Back Area -->
+                    <rect x="10" y="10" width="980" height="76" rx="10" fill="#320A12" stroke="rgba(229,163,175,0.22)" stroke-width="1.5" />
+                    <text x="455" y="48" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18" letter-spacing="6" fill="rgba(249,228,231,0.55)">BACK AREA</text>
+
+                    <!-- Main Ballroom Perimeter -->
+                    <rect x="10" y="94" width="980" height="432" rx="12" fill="#2E0910" stroke="rgba(229,163,175,0.28)" stroke-width="1.5" />
+
+                    <!-- Minimalist Top Doors -->
+                    <text x="208" y="75" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="rgba(249,228,231,0.5)">DOOR</text>
+                    <line x1="168" y1="94" x2="248" y2="94" stroke="#E5A3AF" stroke-width="3" stroke-linecap="round" />
+
+                    <text x="668" y="75" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="rgba(249,228,231,0.5)">DOOR</text>
+                    <line x1="628" y1="94" x2="708" y2="94" stroke="#E5A3AF" stroke-width="3" stroke-linecap="round" />
+
+                    <!-- Minimalist P.A System -->
+                    <rect x="782" y="104" width="120" height="38" rx="8" fill="#420D17" stroke="rgba(229,163,175,0.3)" stroke-width="1.2" />
+                    <text x="842" y="123" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="#F2C7CE">P.A SYSTEM</text>
+
+                    <!-- Minimalist STAGE (Right Side) -->
+                    <rect x="932" y="218" width="50" height="184" rx="10" fill="#420D17" stroke="#E6C27A" stroke-width="1.5" />
+                    <text x="957" y="310" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 957 310)" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="20" letter-spacing="6" fill="#FDF5F6">STAGE</text>
+
+                    <!-- Minimalist L-Shaped Bridal Walkway -->
+                    <path d="M 208 492 L 208 302 L 758 302" fill="none" stroke="rgba(229,163,175,0.14)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 208 492 L 208 302 L 758 302" fill="none" stroke="rgba(230,194,122,0.35)" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Bottom: Ballroom Foyer -->
+                    <rect x="10" y="534" width="980" height="76" rx="10" fill="#320A12" stroke="rgba(229,163,175,0.22)" stroke-width="1.5" />
+                    <text x="465" y="573" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18" letter-spacing="6" fill="rgba(249,228,231,0.55)">BALLROOM FOYER</text>
+
+                    <!-- Bottom Doors: Ballroom 2 & Ballroom 3 -->
+                    <line x1="168" y1="526" x2="248" y2="526" stroke="#E5A3AF" stroke-width="3" stroke-linecap="round" />
+                    <text x="208" y="553" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="rgba(249,228,231,0.65)">Ballroom 2</text>
+
+                    <line x1="628" y1="526" x2="708" y2="526" stroke="#E5A3AF" stroke-width="3" stroke-linecap="round" />
+                    <text x="668" y="553" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="rgba(249,228,231,0.65)">Ballroom 3</text>
+
+                    <!-- Bottom Right: Toilet -->
+                    <line x1="984" y1="550" x2="984" y2="596" stroke="#E5A3AF" stroke-width="2.5" stroke-linecap="round" />
+                    <text x="956" y="573" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 956 573)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" letter-spacing="1.5" fill="rgba(249,228,231,0.55)">TOILET</text>
+
+                    <!-- Interactive Minimalist Guest Tables -->
+                    ${tableCirclesSvg}
+                </svg>
+            `;
+
+            renderTableDetailDrawer();
+        }
+
+        window.selectFloorTable = function(tableId) {
+            selectedTableId = tableId;
+            renderFloorPlan();
+        };
+
+        function getInitials(name) {
+            if (!name) return "?";
+            const parts = name.trim().split(/\s+/);
+            return parts.length > 1
+                ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                : parts[0].slice(0, 2).toUpperCase();
+        }
+
+        function renderTableDetailDrawer() {
+            const container = document.getElementById("table-detail-content");
+            const table = weddingData.tables.find(t => t.id === selectedTableId);
+
+            if (!table) {
+                container.innerHTML = `<p class="text-xs text-burgundy-700">Tap any table on the floor plan above to view seated companions.</p>`;
+                return;
+            }
+
+            const guestsAtTable = weddingData.guests.filter(g => g.tableId === table.id);
+            const occupiedSeats = getTableOccupiedSeats(table.id);
+            const shortLbl = getTableShortLabel(table);
+            const openSeats = Math.max(0, (table.capacity || 8) - occupiedSeats);
+
+            container.innerHTML = `
+                <div class="flex items-start justify-between gap-2 pb-3 border-b border-blush-200">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-burgundy-600">${escapeHtml(shortLbl)}</span>
+                            <span class="text-burgundy-300">&bull;</span>
+                            <span class="text-[10px] font-medium text-burgundy-600">${escapeHtml(table.zone)}</span>
+                        </div>
+                        <h3 class="text-xl font-serif italic font-bold text-burgundy-950 mt-0.5">${escapeHtml(table.name || shortLbl)}</h3>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-burgundy-800 text-white text-[11px] font-semibold">
+                            ${occupiedSeats}/${table.capacity} Pax
+                        </span>
+                        <span class="block text-[10px] text-burgundy-600 mt-1">${openSeats} open ${openSeats === 1 ? "seat" : "seats"}</span>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-burgundy-700 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-burgundy-700"></i>
+                            <span>Who Else Is Seated Here (${occupiedSeats} Pax)</span>
+                        </p>
+                    </div>
+                    ${
+                        guestsAtTable.length === 0
+                            ? `<p class="text-xs text-burgundy-600 italic py-3 text-center bg-white rounded-xl border border-blush-200">No guests assigned to this table yet.</p>`
+                            : `<ul class="space-y-2">
+                                ${guestsAtTable.map(g => {
+                                    const isMe = g.id === selectedGuestId;
+                                    const initials = getInitials(g.name);
+                                    const pax = getGuestPax(g);
+                                    return `
+                                        <li onclick="selectGuest('${g.id}')" class="cursor-pointer p-2.5 rounded-xl border transition ${isMe ? "bg-blush-200/80 border-burgundy-700 shadow-sm" : "bg-white border-blush-200 hover:border-blush-400"} flex items-center justify-between gap-2.5">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <div class="w-8 h-8 rounded-full ${isMe ? "bg-burgundy-800 text-white" : "bg-blush-100 text-burgundy-800"} font-bold text-[11px] flex items-center justify-center shrink-0">
+                                                    ${escapeHtml(initials)}
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <p class="text-xs font-bold text-burgundy-950 flex items-center gap-1.5 truncate">
+                                                        <span class="truncate">${escapeHtml(g.name)}</span>
+                                                        ${isMe ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-burgundy-800 text-white font-bold shrink-0">YOU</span>` : ""}
+                                                    </p>
+                                                    <p class="text-[10px] text-burgundy-600 truncate">
+                                                        ${escapeHtml(g.group || "Guest")} ${g.seatNote ? `&bull; ${escapeHtml(g.seatNote)}` : ""}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <span class="px-2.5 py-0.5 rounded-full ${isMe ? "bg-burgundy-800 text-white" : "bg-blush-100 text-burgundy-800"} text-[10px] font-bold shrink-0">
+                                                ${pax} Pax
+                                            </span>
+                                        </li>
+                                    `;
+                                }).join("")}
+                            </ul>`
+                    }
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // 4. TENTATIVE (SCHEDULE)
+        // =========================================================
+        function renderTentative() {
+            const container = document.getElementById("tentative-timeline-list");
+            container.innerHTML = weddingData.tentative.map((item) => `
+                <div class="relative bg-burgundy-900/75 border border-blush-300/20 rounded-2xl p-4">
+                    <span class="absolute -left-[27px] top-5 w-3.5 h-3.5 rounded-full bg-blush-300 ring-4 ring-burgundy-800"></span>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-champagne-400 mb-0.5">
+                        ${escapeHtml(item.time)}
+                    </span>
+                    <h3 class="text-lg font-serif italic font-bold text-white">${escapeHtml(item.title)}</h3>
+                    ${item.desc ? `<p class="text-xs text-blush-200/85 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>` : ""}
+                </div>
+            `).join("");
+        }
+
+        // =========================================================
+        // 5. DIGITAL MENU
+        // =========================================================
+        function renderMenu() {
+            const container = document.getElementById("menu-courses-container");
+            const courseOrder = ["Appetizers", "Main Courses", "Desserts", "Beverages"];
+            const grouped = {};
+
+            weddingData.menu.forEach(item => {
+                if (!grouped[item.course]) grouped[item.course] = [];
+                grouped[item.course].push(item);
+            });
+
+            const allCourses = [...new Set([...courseOrder, ...Object.keys(grouped)])].filter(c => grouped[c]?.length);
+
+            container.innerHTML = allCourses.map(course => `
+                <div class="bg-burgundy-900/75 border border-blush-300/20 rounded-2xl p-4 space-y-3">
+                    <div class="border-b border-blush-300/20 pb-2 flex items-center justify-between">
+                        <h3 class="text-xl font-serif italic font-bold text-blush-200">${escapeHtml(course)}</h3>
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${grouped[course].map(dish => `
+                            <div class="bg-burgundy-800/80 p-3 rounded-xl border border-blush-300/15">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-serif italic font-bold text-white text-base leading-snug">${escapeHtml(dish.name)}</h4>
+                                    <div class="flex flex-wrap gap-1 shrink-0">
+                                        ${(dish.tags || []).map(tag => `
+                                            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-blush-300/20 text-blush-200">
+                                                ${escapeHtml(tag)}
+                                            </span>
+                                        `).join("")}
+                                    </div>
+                                </div>
+                                <p class="text-xs text-blush-200/80 mt-1 leading-relaxed">${escapeHtml(dish.desc)}</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderGuestDirectory();
+            renderFloorPlan();
+            renderTentative();
+            renderMenu();
+            if (selectedGuestId) {
+                selectGuest(selectedGuestId);
+            }
+            lucide.createIcons();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAll();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
+```[cite: 15]
+
+* **Verification:** Open `index.html` in your browser (or hard-refresh with `Ctrl + Shift + R` / `Cmd + Shift + R` if hosted on GitHub Pages) to verify that the top bar is completely gone and `Michael Calvin`, `&`, and `Raja Shahirah` appear stacked on three spaced lines[cite: 15]. If old data still appears from a previous session, run `localStorage.removeItem("wedding_planner_mobile_v3")` in the browser console and refresh[cite: 15].
